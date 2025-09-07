@@ -1,0 +1,101 @@
+{
+  "policy_id": "POL-12345678",
+  "policy_holder": "Sample Customer",
+  "effective_date": "2024-01-01",
+  "expiration_date": "2024-12-31",
+  
+  "coverage_types": {
+    "comprehensive": {
+      "description": "Covers collision, theft, vandalism, weather damage, and animal strikes",
+      "deductible": 500,
+      "limit": 50000,
+      "premium": 1200
+    },
+    "liability": {
+      "description": "Required by law. Covers damage to other vehicles and property",
+      "deductible": 0,
+      "limit": 100000,
+      "premium": 800
+    },
+    "collision": {
+      "description": "Covers damage to your vehicle from accidents",
+      "deductible": 500,
+      "limit": 25000,
+      "premium": 600
+    }
+  },
+  
+  "deductible_rules": {
+    "standard_deductible": 500,
+    "calculation": "Payout = Damage Amount - Deductible",
+    "minimum_payout": 0,
+    "notes": "Deductible applies to comprehensive and collision coverage only"
+  },
+  
+  "policy_limits": {
+    "comprehensive_limit": 50000,
+    "liability_limit": 100000,
+    "collision_limit": 25000,
+    "total_annual_limit": 200000
+  },
+  
+  "business_rules": {
+    "payout_calculation": {
+      "formula": "MIN(MAX(damage_amount - deductible, 0), policy_limit)",
+      "conditions": [
+        "Damage amount must be greater than $0",
+        "Deductible must be applied to all applicable claims",
+        "Payout cannot exceed policy limits",
+        "Payout cannot be negative"
+      ]
+    },
+    "coverage_validation": {
+      "valid_coverage_types": ["comprehensive", "collision", "liability"],
+      "required_fields": ["damage_amount", "coverage_type", "deductible"],
+      "optional_fields": ["claim_date", "incident_description"]
+    }
+  },
+  
+  "examples": {
+    "scenario_1": {
+      "description": "Standard comprehensive claim",
+      "damage_amount": 3000,
+      "coverage_type": "comprehensive",
+      "deductible": 500,
+      "expected_payout": 2500,
+      "calculation": "3000 - 500 = 2500"
+    },
+    "scenario_2": {
+      "description": "Claim exceeding policy limit",
+      "damage_amount": 60000,
+      "coverage_type": "comprehensive",
+      "deductible": 500,
+      "expected_payout": 49500,
+      "calculation": "MIN(60000 - 500, 50000) = 49500"
+    },
+    "scenario_3": {
+      "description": "Damage less than deductible",
+      "damage_amount": 300,
+      "coverage_type": "comprehensive",
+      "deductible": 500,
+      "expected_payout": 0,
+      "calculation": "MAX(300 - 500, 0) = 0"
+    }
+  },
+  
+  "exclusions": [
+    "Flood damage (requires separate flood insurance)",
+    "Earthquake damage",
+    "Nuclear incidents",
+    "War or terrorism",
+    "Intentional damage",
+    "Racing or competitive events"
+  ],
+  
+  "contact_information": {
+    "claims_hotline": "1-800-CLAIMS-1",
+    "customer_service": "1-800-SERVICE",
+    "emergency_roadside": "1-800-ROADSIDE",
+    "website": "https://insurance.example.com"
+  }
+}
